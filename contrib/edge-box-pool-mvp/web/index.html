@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUWorks Edge · 算力盒子运营台</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M10 1.8 17.4 5.7v8.6L10 18.2 2.6 14.3V5.7z"/><path d="M2.6 5.7 10 9.6l7.4-3.9M10 9.6v8.6"/>
+      </svg>
+    </span>
+    <div class="brand-t">
+      <div class="brand-name">GPUWorks <span class="brand-light">Edge</span></div>
+      <div class="brand-sub">算力盒子 · 双态运营台</div>
+    </div>
+  </div>
+  <nav class="role" id="roleTabs" aria-label="视角切换">
+    <button type="button" data-role="provider" class="active">服务商视角</button>
+    <button type="button" data-role="tenant">租户视角</button>
+  </nav>
+  <div class="top-right">
+    <span class="live"><i class="dot"></i>模拟时钟 <span id="clock" class="mono">--:--:--</span></span>
+    <button type="button" class="btn-mini" id="resetBtn">重置演示</button>
+  </div>
+</header>
+
+<main id="view" class="wrap" aria-live="polite"></main>
+
+<footer class="foot">
+  <span>演示环境 · 数值为模拟 · 时钟已压缩（1 拍 = 2 秒 ≈ 2 演示分钟）</span>
+  <span>口径：共享按有效卡时计（待命不计）· 1 卡时 = ¥4.00 · 推理按 token 计费（Qwen3-32B ¥6 / M，GLM-4.5-Air ¥4.5 / M）· 被召回中断的任务不计费</span>
+</footer>
+
+<div id="modal" class="modal-mask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-kicker" id="modalKicker"></div>
+    <h3 id="modalTitle" class="modal-title"></h3>
+    <ul class="steps" id="modalSteps"></ul>
+    <div class="modal-foot"><button type="button" class="btn primary" id="modalOk">完成</button></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
