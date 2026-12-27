@@ -122,6 +122,9 @@ func routerAt(d Deps, now func() time.Time, policies ...auth.SessionPolicy) http
 			r.Delete("/users/{id}/identities/{identityID}", a.unlinkUserIdentity)
 		})
 		r.Group(func(r chi.Router) { a.tenantRoutes(r) })
+		// Edge compute boxes (boxfleet): the provider's pool view and the
+		// tenant's share / recall actions (docs/proposals/edge-box-pool.md).
+		r.Group(func(r chi.Router) { a.boxFleetRoutes(r) })
 		// Platform tokens are managed from a login session only, so no token
 		// can mint itself a wider one.
 		r.Group(func(r chi.Router) {

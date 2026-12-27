@@ -1,0 +1,141 @@
+{
+  "title": "Compute boxes",
+  "description": "The provider pools edge compute boxes sold to tenants into one inference pool; a tenant's box runs its private model exclusively and joins the shared pool only when the tenant opens it.",
+  "view": {
+    "label": "View",
+    "provider": "Provider view"
+  },
+  "error": {
+    "load": "Failed to load",
+    "generic": "Action failed"
+  },
+  "btn": {
+    "retry": "Retry",
+    "inject": "Send 20 requests",
+    "reset": "Reset demo data",
+    "close": "Got it"
+  },
+  "kpi": {
+    "boxes": "Connected boxes",
+    "boxesSub": "{{n}} tenants",
+    "pool": "Schedulable in pool",
+    "poolSub": "{{serving}} serving · {{standby}} standby",
+    "models": "Models served",
+    "modelsSub": "Grouped by readiness",
+    "tokens": "Total inference tokens",
+    "tokensSub": "¥{{v}} revenue · {{n}} requests",
+    "mine": "My boxes",
+    "shared": "Sharing",
+    "sharedSub": "Standby, serving and draining",
+    "credit": "Credit this period",
+    "creditSub": "{{ch}} shared card-hours",
+    "consume": "Spend this period",
+    "consumeSub": "{{n}} tokens inferred"
+  },
+  "pool": {
+    "title": "Shared inference pool",
+    "sub": "Pool capacity = serving + standby; exclusive boxes stay outside the pool",
+    "serving": "Serving",
+    "standby": "Standby",
+    "draining": "Draining",
+    "exclusive": "Exclusive (out of pool)",
+    "price": "¥{{p}} / M tokens",
+    "tokens": "{{n}} tokens · ¥{{v}}",
+    "noBox": "No box serving yet"
+  },
+  "boxes": {
+    "title": "Connected boxes",
+    "sub": "Tenants own their boxes; only a tenant can open sharing, the platform never flips it for them",
+    "privateModel": "Private model · {{m}}",
+    "private": "Tenant-private (not visible to platform)",
+    "drainingNote": "Recall draining · returns in ~{{s}}s"
+  },
+  "col": {
+    "box": "Box",
+    "tenant": "Tenant",
+    "site": "Site",
+    "hw": "Accelerator",
+    "mode": "Mode",
+    "model": "Pool model",
+    "cardHours": "Card-hours",
+    "note": "Note"
+  },
+  "mode": {
+    "exclusive": "Exclusive",
+    "shared_standby": "Shared · standby",
+    "shared_serving": "Shared · serving",
+    "draining": "Recall draining"
+  },
+  "ledger": {
+    "title": "Metering ledger · by tenant",
+    "sub": "Shared card-hours credit ¥{{p}} each; the net carries to the next period",
+    "tenant": "Tenant",
+    "cardHours": "Shared card-hours",
+    "credit": "Credit",
+    "consume": "Inference spend",
+    "net": "Net",
+    "col": {
+      "time": "Time",
+      "kind": "Type",
+      "note": "Description",
+      "amount": "Amount"
+    },
+    "kind": {
+      "credit": "Shared",
+      "consume": "Inference"
+    },
+    "empty": "No entries yet"
+  },
+  "requests": {
+    "title": "Live inference traffic",
+    "sub": "Latest 14",
+    "empty": "No traffic in the pool",
+    "direct": "Direct customer",
+    "via": "served by {{box}}"
+  },
+  "events": {
+    "title": "Activity",
+    "note": "Demo: requests are simulated, no real GPU is attached."
+  },
+  "tenant": {
+    "boxes": "My boxes",
+    "boxesSub": "Only you can operate your boxes; recall drains in-flight requests before returning them",
+    "ledger": "My ledger",
+    "ledgerSub": "Sharing credits are positive, inference calls negative",
+    "netTitle": "Net this period",
+    "netSub": "Positive carries over as credit, negative goes on this period's bill"
+  },
+  "model": {
+    "privateLabel": "Private model",
+    "poolLabel": "Provider model",
+    "idle": "Idle · no model deployed",
+    "waiting": "Standby · waiting for the scheduler"
+  },
+  "drain": {
+    "left": "Draining… returns to tenant in {{s}}s",
+    "almost": "Draining… almost done"
+  },
+  "act": {
+    "share": "Open sharing",
+    "recall": "Recall · exclusive",
+    "finalize": "Finish draining now",
+    "deploy": "Deploy private model"
+  },
+  "dialog": {
+    "share": {
+      "title": "Open sharing · {{id}}",
+      "sub": "The box environment is checked before it joins the provider pool"
+    },
+    "recall": {
+      "title": "Recall to exclusive · {{id}}",
+      "sub": "Stops taking new requests, drains in-flight work, then returns to the tenant"
+    },
+    "deploy": {
+      "title": "Deploy private model · {{id}}",
+      "sub": "The model loads into local VRAM only; data never leaves the box"
+    }
+  },
+  "note": {
+    "sim": "Demo: traffic is simulated (no real GPU), the recall grace is compressed to {{s}}s (5 minutes in production); the ledger resets when the server restarts."
+  }
+}

@@ -80,6 +80,7 @@ const StoragePage = lazyPage(() => import("./pages/StoragePage"));
 const NetworksPage = lazyPage(() => import("./pages/networks/NetworksPage"));
 const NetworkTopologyGuide = lazyPage(() => import("./pages/networks/topology/NetworkTopologyGuide"));
 const GPUPage = lazyPage(() => import("./pages/GPUPage"));
+const BoxesPage = lazyPage(() => import("./pages/BoxesPage"));
 const TerminalPage = lazyPage(() => import("./pages/TerminalPage"));
 const PlaygroundPage = lazyPage(() => import("./pages/playground/PlaygroundPage"));
 
@@ -191,6 +192,7 @@ function AuthenticatedShell({ onLogout }: { onLogout: () => Promise<void> }) {
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/monitor" element={<MonitorPage />} />
               <Route path="/nodes" element={<NodesPage />} />
+            <Route path="/boxes" element={<BoxesPage />} />
               <Route path="/gpus" element={<GPUPage />} />
               <Route path="/providers" element={<CloudProvidersPage />} />
               <Route path="/models" element={<ModelsPage />} />

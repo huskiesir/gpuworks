@@ -1,0 +1,141 @@
+{
+  "title": "算力盒子",
+  "description": "服务商把卖给租户的边缘算力盒子汇成统一推理池；租户的盒子独占跑私有模型，空闲时由租户手动开放共享。",
+  "view": {
+    "label": "视角",
+    "provider": "服务商视角"
+  },
+  "error": {
+    "load": "加载失败",
+    "generic": "操作失败"
+  },
+  "btn": {
+    "retry": "重试",
+    "inject": "注入 20 次推理",
+    "reset": "重置演示数据",
+    "close": "知道了"
+  },
+  "kpi": {
+    "boxes": "接入盒子",
+    "boxesSub": "{{n}} 个租户",
+    "pool": "池内可调度",
+    "poolSub": "承载 {{serving}} · 待命 {{standby}}",
+    "models": "在池模型",
+    "modelsSub": "调度器按模型就绪度编组",
+    "tokens": "累计推理 tokens",
+    "tokensSub": "平台收入 ¥{{v}} · {{n}} 次请求",
+    "mine": "我的盒子",
+    "shared": "共享中",
+    "sharedSub": "含待命、承载与排空",
+    "credit": "本期抵扣",
+    "creditSub": "共享贡献 {{ch}} 卡时",
+    "consume": "本期消费",
+    "consumeSub": "推理调用 {{n}} tokens"
+  },
+  "pool": {
+    "title": "统一推理池",
+    "sub": "池容量 = 承载中 + 待命中；独占盒子池外不可调度",
+    "serving": "承载中",
+    "standby": "待命中",
+    "draining": "排空中",
+    "exclusive": "独占（池外）",
+    "price": "¥{{p}} / 百万 tokens",
+    "tokens": "{{n}} tokens · ¥{{v}}",
+    "noBox": "暂无承载盒子"
+  },
+  "boxes": {
+    "title": "接入盒子",
+    "sub": "租户拥有盒子；只有租户手动点「开放共享」才能进入池，平台不能替租户切换",
+    "privateModel": "私有模型 · {{m}}",
+    "private": "租户私有（平台不可见）",
+    "drainingNote": "召回排空中 · 约 {{s}} 秒后交还"
+  },
+  "col": {
+    "box": "盒子",
+    "tenant": "租户",
+    "site": "站点",
+    "hw": "加速卡",
+    "mode": "模式",
+    "model": "池内模型",
+    "cardHours": "累计卡时",
+    "note": "说明"
+  },
+  "mode": {
+    "exclusive": "独占",
+    "shared_standby": "共享 · 待命",
+    "shared_serving": "共享 · 承载中",
+    "draining": "召回排空"
+  },
+  "ledger": {
+    "title": "计量台账 · 按租户",
+    "sub": "共享贡献按卡时抵扣 ¥{{p}}/卡时，周期内净额结转下期",
+    "tenant": "租户",
+    "cardHours": "共享贡献（卡时）",
+    "credit": "抵扣额度",
+    "consume": "推理消费",
+    "net": "净额",
+    "col": {
+      "time": "时间",
+      "kind": "类型",
+      "note": "摘要",
+      "amount": "金额"
+    },
+    "kind": {
+      "credit": "共享贡献",
+      "consume": "推理调用"
+    },
+    "empty": "暂无流水"
+  },
+  "requests": {
+    "title": "实时推理流水",
+    "sub": "最近 14 条",
+    "empty": "池内暂无流量",
+    "direct": "服务商直客",
+    "via": "由 {{box}} 承载"
+  },
+  "events": {
+    "title": "活动",
+    "note": "演示口径：请求为模拟生成，不接真实 GPU。"
+  },
+  "tenant": {
+    "boxes": "我的盒子",
+    "boxesSub": "只有你能操作自己的盒子；召回会先排空在途请求再交还",
+    "ledger": "我的账本",
+    "ledgerSub": "共享贡献记正，推理调用记负",
+    "netTitle": "本期结余",
+    "netSub": "正数结转到下期抵扣，负数进入本期账单"
+  },
+  "model": {
+    "privateLabel": "私有模型",
+    "poolLabel": "服务商模型",
+    "idle": "空闲 · 未部署模型",
+    "waiting": "待命 · 等待调度器分配模型"
+  },
+  "drain": {
+    "left": "排空中… {{s}} 秒后交还租户",
+    "almost": "排空中… 即将交还"
+  },
+  "act": {
+    "share": "开放共享",
+    "recall": "召回 · 独占",
+    "finalize": "立即完成排空",
+    "deploy": "部署私有模型"
+  },
+  "dialog": {
+    "share": {
+      "title": "开放共享 · {{id}}",
+      "sub": "进入服务商推理池前先校验盒子环境"
+    },
+    "recall": {
+      "title": "召回独占 · {{id}}",
+      "sub": "停止接新请求，排空在途任务后交还租户"
+    },
+    "deploy": {
+      "title": "部署私有模型 · {{id}}",
+      "sub": "模型只在本机显存加载，数据不出盒"
+    }
+  },
+  "note": {
+    "sim": "演示口径：流量为模拟生成（不接真实 GPU），召回宽限压缩为 {{s}} 秒（正式默认 5 分钟）；台账随服务重启重置。"
+  }
+}

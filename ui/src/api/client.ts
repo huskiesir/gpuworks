@@ -30,6 +30,7 @@ import { monitorApi } from "./client/monitor";
 import { telemetryApi } from "./client/telemetry";
 import { diagnosticsApi } from "./client/diagnostics";
 import { tenantsApi } from "./client/tenants";
+import { boxesApi } from "./client/boxes";
 import { usersApi } from "./client/users";
 
 // The one `api` object every page calls. Each domain keeps its endpoints in
@@ -67,5 +68,6 @@ export const api = {
   ...telemetryApi,
   ...diagnosticsApi,
   ...tenantsApi,
+  ...boxesApi,
   ...usersApi,
 };

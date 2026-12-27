@@ -16,6 +16,7 @@ export * from "./api/connectionTest";
 export * from "./api/server";
 export * from "./api/auth";
 export * from "./api/tenants";
+export * from "./api/boxes";
 export * from "./api/users";
 export * from "./api/settings";
 export * from "./api/updates";

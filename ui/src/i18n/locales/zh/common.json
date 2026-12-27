@@ -1587,6 +1587,7 @@
     "analytics": "用量分析",
     "platforms": "外部平台",
     "nodes": "计算节点",
+    "boxes": "算力盒子",
     "gpus": "GPU 设备",
     "models": "模型仓库",
     "inferenceTemplates": "推理模板",

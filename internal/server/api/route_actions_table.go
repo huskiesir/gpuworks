@@ -13,6 +13,16 @@ import "gpuworks.ai/gpuworks/internal/server/auth"
 // A retired route that only answers that it was removed keeps its action
 // and level, so a member still gets the refusal rather than the removal.
 var coreRouteActions = map[string]auth.Action{
+	// Edge compute boxes (boxfleet): compute-resource reads and operations.
+	"GET /api/v1/boxes":                      auth.ActionNodesRead,
+	"POST /api/v1/boxes/tick":                auth.ActionNodesOperate,
+	"POST /api/v1/boxes/reset":               auth.ActionNodesOperate,
+	"POST /api/v1/boxes/requests":            auth.ActionNodesOperate,
+	"POST /api/v1/boxes/config":              auth.ActionNodesOperate,
+	"POST /api/v1/boxes/{id}/share":          auth.ActionNodesOperate,
+	"POST /api/v1/boxes/{id}/recall":         auth.ActionNodesOperate,
+	"POST /api/v1/boxes/{id}/finalize":       auth.ActionNodesOperate,
+	"POST /api/v1/boxes/{id}/deploy-private": auth.ActionNodesOperate,
 
 	// Tenants (ADR 0136 decision 11).
 	"GET /api/v1/tenants":               auth.ActionTenantsManage,

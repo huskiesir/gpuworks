@@ -66,6 +66,8 @@ export const navGroups: NavGroup[] = [
     // /kubernetes redirect to it.
     { key: "/providers", icon: icon(ConsoleIcon.platforms), labelKey: "navigation.platforms", reads: ["providers.read"] },
     { key: "/nodes", icon: icon(ConsoleIcon.nodes), labelKey: "navigation.nodes", reads: ["nodes.read"] },
+    // Edge compute boxes the provider pools into an inference pool (boxfleet).
+    { key: "/boxes", icon: icon(ConsoleIcon.nodes), labelKey: "navigation.boxes" },
     { key: "/gpus", icon: icon(ConsoleIcon.gpus), labelKey: "navigation.gpus", reads: ["fleet.read"] },
     { key: "/storage", icon: icon(ConsoleIcon.storage), labelKey: "navigation.storage", reads: ["storages.read"] },
     { key: "/networks", icon: icon(ConsoleIcon.networks), labelKey: "navigation.networks", reads: ["networks.read"] },

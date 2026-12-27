@@ -1587,6 +1587,7 @@
     "analytics": "Usage analytics",
     "platforms": "External Platforms",
     "nodes": "Compute Nodes",
+    "boxes": "Compute boxes",
     "gpus": "GPU Devices",
     "models": "Model Repository",
     "inferenceTemplates": "Inference Templates",
